@@ -1,0 +1,11 @@
+services:
+  ollama:
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+
+    # Solo se usa si el host soporta GPU
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: [ gpu ]
